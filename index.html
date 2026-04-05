@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futsal App</title><style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f0f1a;
+  color: #fff;
+}
+
+header {
+  background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+  padding: 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tabs {
+  display: flex;
+  background: #1a1a2e;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.active {
+  background: #9d4edd;
+  font-weight: bold;
+}
+
+.container {
+  padding: 12px;
+}
+
+.card {
+  background: #1c1c2b;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.match {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.score {
+  font-weight: bold;
+  color: #00ffae;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+}
+</style></head>
+<body><header>⚽ Futsal en Vivo</header><div class="tabs">
+  <div class="tab active" onclick="showTab('matches', this)">Partidos</div>
+  <div class="tab" onclick="showTab('scorers', this)">Goleadores</div>
+</div><div class="container">  <div id="matches">
+    <div class="card" id="matchesList"></div>
+  </div>  <div id="scorers" style="display:none;">
+    <div class="card">
+      <ul id="scorersList"></ul>
+    </div>
+  </div></div><script>
+let matches = [
+  { team1: 'Equipo A', team2: 'Equipo B', score1: 3, score2: 2, status: 'Finalizado' },
+  { team1: 'Equipo C', team2: 'Equipo D', score1: 1, score2: 1, status: 'En juego' }
+];
+
+let scorers = [
+  { name: 'Jugador 1', goals: 5 },
+  { name: 'Jugador 2', goals: 3 }
+];
+
+function loadMatches() {
+  const container = document.getElementById('matchesList');
+  container.innerHTML = '';
+
+  matches.forEach(match => {
+    const div = document.createElement('div');
+    div.classList.add('match');
+
+    div.innerHTML = `
+      <span>${match.team1} vs ${match.team2}</span>
+      <span class="score">${match.score1} - ${match.score2}</span>
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+function loadScorers() {
+  const list = document.getElementById('scorersList');
+  list.innerHTML = '';
+
+  scorers.forEach(player => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span>${player.name}</span>
+      <strong>${player.goals} ⚽</strong>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function showTab(tab, el) {
+  document.getElementById('matches').style.display = 'none';
+  document.getElementById('scorers').style.display = 'none';
+
+  document.getElementById(tab).style.display = 'block';
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+loadMatches();
+loadScorers();
+</script></body>
+</html>
